@@ -1,0 +1,10 @@
+{
+  "app": "npx ts-node --prefer-ts-exts bin/novamind-image.ts",
+  "context": {
+    "profile": "novamind",
+    "environment": "dev",
+    "prefix": "novamind-image",
+    "provider": "cloudflare",
+    "enablePremiumBedrock": false
+  }
+}

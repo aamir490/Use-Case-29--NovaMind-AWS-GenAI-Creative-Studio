@@ -1,0 +1,39 @@
+{
+  "name": "novamind-image-dev",
+  "profile": "novamind",
+  "region": "us-east-1",
+  "environment": "dev",
+  "prefix": "novamind-image",
+  "provider": "cloudflare",
+  "premiumBedrockEnabled": false,
+  "artifacts": {
+    "lambda": ["backend/**/*.py"],
+    "web": ["frontend/dist/**"],
+    "infrastructure": ["infra/**/*.ts", "infra/**/*.json", "infra/**/*.ps1", "infra/package.json", "infra/package-lock.json", "infra/tsconfig.json", "infra/cdk.json"]
+  },
+  "exclude": [
+    "_audit/**",
+    "AWS-Amplify-Code/**",
+    "_audit/legacy_reference/**",
+    "architecture.jpg",
+    "lambda.py",
+    "lambda_v2.py",
+    "test_lambda.py",
+    "lambda_test_event.json",
+    "test_input_*.png",
+    "test_output_*.png",
+    "*.png",
+    "*.jpg",
+    "*.txt",
+    "*.md",
+    ".env",
+    ".env.*",
+    "**/node_modules/**",
+    "**/__pycache__/**",
+    "backend/tests/**",
+    "frontend/src/**",
+    "frontend/node_modules/**",
+    "frontend/dist/**/runtime-config.*.js"
+  ],
+  "rule": "Ship only named artifact paths. Exclusions always win; never package audit reports, legacy Lambda files, tests, credentials, or local dependency trees."
+}

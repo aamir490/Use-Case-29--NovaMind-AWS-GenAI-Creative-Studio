@@ -1,0 +1,4 @@
+# Runtime dependencies for AWS Lambda Python 3.12 (Amazon Linux 2023, x86_64).
+# Exact versions are aligned with the project's reviewed Python dependency lock.
+boto3==1.43.97
+Pillow==13.0.0

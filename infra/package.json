@@ -1,0 +1,19 @@
+{
+  "name": "novamind-image-infra",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "synth": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-lambda.ps1 && cdk synth --quiet --output cdk.out-p4 --context profile=novamind --context environment=dev"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.174.0",
+    "constructs": "^10.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "aws-cdk": "^2.174.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  }
+}

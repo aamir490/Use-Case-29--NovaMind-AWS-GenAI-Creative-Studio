@@ -1,0 +1,96 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# CDK / AWS build output
+infra/node_modules/
+infra/cdk.out*/
+infra/lambda-package/
+infra/.cdk.staging/
+*.js.map
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+backend/.mypy_cache/
+backend/.ruff_cache/
+
+# Test/runtime output
+coverage/
+test-results/
+playwright-report/
+
+# Local editor/system files
+.DS_Store
+.vscode/
+.idea/
+
+# Do not add legacy deployments to the new release path.
+# The legacy files remain preserved and are excluded by infra/deployment-allowlist.json.
+
+# Private audit and deployment evidence
+_audit/
+_backups/
+backups/
+recovery/
+
+# Credentials and private configuration
+.aws/
+credentials.json
+secrets.json
+*.pfx
+*.p12
+*.tfstate
+*.tfstate.*
+*.log
+
+# Generated archives and deployment packages
+*.zip
+*.tar
+*.tar.gz
+*.whl
+
+# Local testing databases
+*.db
+*.sqlite
+*.sqlite3
+
+
+# Legacy application files
+/lambda.py
+/lambda_v2.py
+/lambda_test_event.json
+/test_lambda.py
+/test_input_image.png
+/test_input_mask.png
+/test_output_1.png
+
+
+# Generated Lambda packaging directories
+/infra/lambda-package.build*/
+/infra/lambda-package.backup*/
+/infra/lambda-package.stage*/
+
+# Legacy architecture image pending review
+/architecture.jpg
+
+
+# Generated TypeScript build files
+*.tsbuildinfo
+/infra/lib/bin/
+/infra/lib/config/
+/infra/lib/lib/
+/frontend/vite.config.js
+/frontend/vite.config.d.ts
+
