@@ -1,6 +1,5 @@
 from backend.config import Settings
 from backend.providers.base import ProviderError, ImageProvider
-from backend.providers.bedrock import BedrockProvider
 from backend.providers.cloudflare import CloudflareProvider
 from backend.providers.mock import MockProvider
 
@@ -16,6 +15,7 @@ def build_provider(settings: Settings) -> ImageProvider:
     if settings.provider == "bedrock":
         if not settings.enable_premium_bedrock:
             raise ProviderError("PREMIUM_DISABLED", "Premium Bedrock operations are disabled")
+        from backend.providers.bedrock import BedrockProvider
         return BedrockProvider(settings.bedrock_region, settings.bedrock_model_id, True,
                                live_inference_enabled=settings.enable_live_inference)
     raise ProviderError("UNKNOWN_PROVIDER", "Configured provider is not supported")

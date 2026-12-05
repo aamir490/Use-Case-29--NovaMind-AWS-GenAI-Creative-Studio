@@ -65,7 +65,7 @@ class ApprovalApiTests(unittest.TestCase):
             "body":json.dumps({"user_id":"attacker","expected_plan_version":0,
                 "max_budget_micro_usd":10000,"expires_at":int(time.time())+300}),
             "requestContext":{"authorizer":{"jwt":{"claims":{"sub":"cognito-user"}}}}}
-        with patch.object(lambda_api,"runtime") as runtime, patch.object(lambda_api,"_campaign_approval_service",return_value=self.service):
+        with patch.dict("os.environ", {"ENABLE_CAMPAIGN_CONTROL": "true"}), patch.object(lambda_api,"runtime") as runtime, patch.object(lambda_api,"_campaign_approval_service",return_value=self.service):
             runtime.settings=SettingsStub()
             response=lambda_api._handle_event(event,None)
         self.assertEqual(response["statusCode"],200)

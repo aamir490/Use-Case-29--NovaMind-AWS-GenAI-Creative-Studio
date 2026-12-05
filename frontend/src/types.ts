@@ -1,4 +1,4 @@
-export type StudioView = "agent" | "generation" | "editing" | "gallery" | "usage" | "admin";
+export type StudioView = "generation" | "editing" | "gallery" | "usage" | "admin";
 export type Operation = "text_to_image" | "image_to_image" | "premium_edit";
 export type JobStatus = "QUEUED" | "PROCESSING" | "SUCCEEDED" | "FAILED" | "CANCELLED";
 

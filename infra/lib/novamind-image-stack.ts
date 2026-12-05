@@ -112,8 +112,7 @@ export class NovaMindImageStack extends cdk.Stack {
     const tableResources = [jobs.tableArn, `${jobs.tableArn}/index/*`];
     apiFn.addToRolePolicy(new iam.PolicyStatement({ actions: ["dynamodb:GetItem", "dynamodb:Query", "dynamodb:UpdateItem", "dynamodb:TransactWriteItems"], resources: tableResources }));
     apiFn.addToRolePolicy(new iam.PolicyStatement({ actions: ["dynamodb:PutItem"], resources: [jobs.tableArn] }));
-    campaigns.grantReadWriteData(apiFn);
-    apiFn.addEnvironment("ENABLE_CAMPAIGN_CONTROL", String(process.env.NOVAMIND_ENABLE_CAMPAIGN_CONTROL === "true"));
+    apiFn.addEnvironment("ENABLE_CAMPAIGN_CONTROL", "false");
     workerFn.addToRolePolicy(new iam.PolicyStatement({ actions: ["dynamodb:GetItem", "dynamodb:Query", "dynamodb:UpdateItem", "dynamodb:TransactWriteItems"], resources: tableResources }));
     workerFn.addToRolePolicy(new iam.PolicyStatement({ effect: iam.Effect.DENY, actions: ["bedrock:InvokeModel*"], resources: ["*"] }));
     reconcileFn.addToRolePolicy(new iam.PolicyStatement({ actions: ["dynamodb:Query", "dynamodb:UpdateItem", "dynamodb:TransactWriteItems"], resources: tableResources }));
@@ -144,6 +143,7 @@ export class NovaMindImageStack extends cdk.Stack {
     // Managed resources are opt-in until a reviewed container, model rate card,
     // signed delegation target and account-specific integration tests exist.
     const agentImage = process.env.NOVAMIND_AGENTCORE_IMAGE_URI;
+    if (agentImage) throw new Error("AgentCore deployment is suspended for the GenAI release");
     const configuredExceptionExpiry = process.env.NOVAMIND_AGENT_SECURITY_EXCEPTION_EXPIRES_AT;
     const managedExpiryShutdownVerified = process.env.NOVAMIND_MANAGED_RUNTIME_EXPIRY_SHUTDOWN_VERIFIED === "true";
     const agentCoreEligible = agentCoreDeploymentEligible(agentImage, configuredExceptionExpiry,

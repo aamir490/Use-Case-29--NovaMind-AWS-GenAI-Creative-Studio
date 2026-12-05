@@ -134,6 +134,10 @@ def _handle_event(event, context):
     if method == "OPTIONS": return _response(204, {}, request_id, origin)
     try:
         user_id = _user_id(event)
+        if path.startswith("/v1/campaigns"):
+            import os
+            if os.getenv("ENABLE_CAMPAIGN_CONTROL") != "true":
+                return _error(403, "CAMPAIGN_PILOT_DISABLED", "Campaign control is unavailable in this release.", request_id, origin)
         params = event.get("pathParameters") or {}
         job_id = params.get("job_id")
         campaign_id = params.get("campaign_id")

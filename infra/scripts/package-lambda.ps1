@@ -13,7 +13,7 @@ $destination = $buildRoot
 $backendDestination = Join-Path $destination "backend"
 New-Item -ItemType Directory -Path $backendDestination -Force | Out-Null
 $sourceFiles = Get-ChildItem -LiteralPath $backendRoot -Recurse -File -Filter "*.py" | Where-Object {
-  $_.FullName -notmatch '[\\/](tests|__pycache__)[\\/]'
+  $_.FullName -notmatch '[\\/](tests|__pycache__|agent)[\\/]' -and $_.FullName -notmatch '[\\/]providers[\\/]bedrock\.py$'
 }
 foreach ($source in $sourceFiles) {
   $relative = $source.FullName.Substring($backendRoot.Length).TrimStart([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar)
