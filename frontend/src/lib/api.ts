@@ -27,6 +27,16 @@ export function submitGeneration(request: GenerationJobRequest, token: string, i
 export function getJob(jobId: string, token: string) { return api<JobDetail>(`/v1/jobs/${encodeURIComponent(jobId)}`, token); }
 export function getHistory(token: string) { return api<{ jobs: JobDetail[] }>("/v1/jobs?limit=100", token); }
 export function getDownloads(jobId: string, token: string) { return api<{ downloads: string[]; previews?: string[] }>(`/v1/jobs/${encodeURIComponent(jobId)}/download`, token); }
+export async function getGalleryPreviews(jobIds: string[], token: string) {
+  const entries: [string, string][] = [];
+  const failures: string[] = [];
+  // Keep signed URL requests below API Gateway's burst limit and isolate failures per image.
+  for (const jobId of jobIds) {
+    try { const links = await getDownloads(jobId, token); entries.push([jobId, links.previews?.[0] || links.downloads[0] || ""]); }
+    catch { failures.push(jobId); }
+  }
+  return { entries, failures };
+}
 export async function downloadJobImage(jobId: string, token: string) {
   const { downloads } = await getDownloads(jobId, token);
   if (!downloads[0]) throw new Error("This image is not available for download.");

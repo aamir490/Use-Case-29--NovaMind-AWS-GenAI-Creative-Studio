@@ -1,8 +1,23 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { downloadJobImage, getAdminOverview, getUsage, submitGeneration, uploadImage } from "@/lib/api";
+import { downloadJobImage, getAdminOverview, getGalleryPreviews, getUsage, submitGeneration, uploadImage } from "@/lib/api";
 
 describe("generation API", () => {
   afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+  it("loads gallery URLs sequentially and preserves successful previews after one failed request", async () => {
+    vi.stubEnv("VITE_API_BASE_URL", "https://studio.example.test");
+    let active = 0; let maxActive = 0;
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => {
+      active++; maxActive = Math.max(active, maxActive);
+      await Promise.resolve(); active--;
+      const id = String(input).split("/").at(-2);
+      return id === "job-b" ? new Response("", { status: 503 }) : new Response(JSON.stringify({ previews: [`https://private/${id}`], downloads: [] }), { status: 200 });
+    }));
+    const result = await getGalleryPreviews(["job-a", "job-b", "job-c"], "test-jwt");
+    expect(maxActive).toBe(1);
+    expect(result.entries).toEqual([["job-a", "https://private/job-a"], ["job-c", "https://private/job-c"]]);
+    expect(result.failures).toEqual(["job-b"]);
+  });
 
   it("requests a fresh signed attachment URL for download", async () => {
     vi.stubEnv("VITE_API_BASE_URL", "https://studio.example.test");
